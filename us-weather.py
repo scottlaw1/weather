@@ -1,6 +1,7 @@
 from typing import Any
 import httpx
 from mcp.server.fastmcp import FastMCP
+from dotenv import load_dotenv
 
 # Initialize FastMCP server
 mcp = FastMCP("weather")
@@ -76,9 +77,10 @@ async def get_forecast(latitude: float, longitude: float) -> str:
         return "Unable to fetch detailed forecast."
 
     # Format the periods into a readable forecast
+    max_periods = 7
     periods = forecast_data["properties"]["periods"]
     forecasts = []
-    for period in periods[:5]:  # Only show next 5 periods
+    for period in periods[:max_periods]:  
         forecast = f"""
 {period['name']}:
 Temperature: {period['temperature']}°{period['temperatureUnit']}
